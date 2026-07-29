@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mughees Shinwari - Authentic Taste in Taxila</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="logo">
+            <h1>Mughees Shinwari</h1>
+            <p>Authentic Traditional Taste in Taxila</p>
+        </div>
+        <nav>
+            <a href="#menu"><i class="fa-solid fa-utensils"></i> Menu</a>
+            <a href="#packages"><i class="fa-solid fa-tags"></i> Family Packages</a>
+            <a href="#order-section"><i class="fa-solid fa-cart-shopping"></i> Cart (<span id="cart-count">0</span>)</a>
+            <a href="#tracking"><i class="fa-solid fa-location-crosshairs"></i> Track Order</a>
+            <button id="admin-toggle-btn" class="admin-btn"><i class="fa-solid fa-lock"></i> Admin Panel</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Experience the Royal Taste of Shinwari & Dumba Karahi</h2>
+            <p>Freshly cooked with traditional spices right here in Taxila. Order now and enjoy hot food at your doorstep!</p>
+            <a href="#menu" class="cta-btn">Explore Menu</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="container">
+        <h2 class="section-title">Our Delicious Menu</h2>
+        <div id="menu-grid" class="grid">
+            <!-- Dynamic Menu Items will load here via script.js -->
+        </div>
+    </section>
+
+    <!-- Family Packages Section -->
+    <section id="packages" class="container bg-light">
+        <h2 class="section-title">Exclusive Family Discount Packages</h2>
+        <div class="grid" id="packages-grid">
+            <div class="card package-card">
+                <h3>Family Delight Deal</h3>
+                <p>1 Kg Chicken Karahi + 4 Naan + 1.5L Drink</p>
+                <p class="price">Rs. 2,499 <span class="old-price">Rs. 2,900</span></p>
+                <button onclick="addPackageToCart('Family Delight Deal', 2499)">Add to Cart</button>
+            </div>
+            <div class="card package-card">
+                <h3>Royal Dumba Special</h3>
+                <p>1 Kg Dumba Karahi + Roghani Naan (5) + Raita + Salad + Drink</p>
+                <p class="price">Rs. 4,299 <span class="old-price">Rs. 4,800</span></p>
+                <button onclick="addPackageToCart('Royal Dumba Special', 4299)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart & Checkout Section -->
+    <section id="order-section" class="container">
+        <h2 class="section-title">Your Order Summary & Checkout</h2>
+        <div class="order-container">
+            <div class="cart-box">
+                <h3>Selected Items</h3>
+                <ul id="cart-items">
+                    <li>Your cart is empty.</li>
+                </ul>
+                <h4>Total Bill: Rs. <span id="cart-total">0</span></h4>
+            </div>
+            <div class="checkout-box">
+                <h3>Delivery Details</h3>
+                <form id="checkout-form">
+                    <input type="text" id="cust-name" placeholder="Your Full Name" required>
+                    <input type="text" id="cust-phone" placeholder="Phone Number (e.g., 03001234567)" required>
+                    <textarea id="cust-address" placeholder="Complete Home Delivery Address in Taxila" required></textarea>
+                    <button type="submit" class="whatsapp-btn"><i class="fa-brands fa-whatsapp"></i> Place Order via WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Tracking Section -->
+    <section id="tracking" class="container bg-light">
+        <h2 class="section-title">Track Your Food Order</h2>
+        <div class="track-box">
+            <input type="text" id="track-id-input" placeholder="Enter Order ID (e.g., MS-1001)">
+            <button onclick="trackOrder()">Track Status</button>
+            <div id="track-result" class="track-result"></div>
+        </div>
+    </section>
+
+    <!-- Admin Panel Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-admin">&times;</span>
+            <h2>Admin Dashboard - Mughees Shinwari</h2>
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchTab('manage-menu')">Manage Menu</button>
+                <button class="tab-btn" onclick="switchTab('manage-orders')">View Customer Orders</button>
+            </div>
+            
+            <!-- Manage Menu Tab -->
+            <div id="manage-menu" class="tab-content active">
+                <h3>Add New Menu Item</h3>
+                <form id="add-item-form">
+                    <input type="text" id="new-item-name" placeholder="Item Name" required>
+                    <input type="number" id="new-item-price" placeholder="Price in PKR" required>
+                    <input type="text" id="new-item-desc" placeholder="Short Description" required>
+                    <button type="submit">Add Item</button>
+                </form>
+                <h3>Current Menu Management</h3>
+                <div id="admin-menu-list"></div>
+            </div>
+
+            <!-- Manage Orders Tab -->
+            <div id="manage-orders" class="tab-content">
+                <h3>Live Received Orders</h3>
+                <div id="admin-orders-list">
+                    <p>No active orders found.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Mughees Shinwari Restaurant, Taxila. All Rights Reserved.</p>
+        <p>Contact: +92 300 0000000 | Location: Main Taxila</p>
+    </footer>
+    <script async type='module' src='https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js'></script>
+<zapier-interfaces-chatbot-embed is-popup='true' chatbot-id='cms6j9dru00b510gmzqmwx6dw'></zapier-interfaces-chatbot-embed>
+    <script src="script.js"></script>
+</body>
+</html>
